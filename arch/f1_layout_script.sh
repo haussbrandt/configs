@@ -127,12 +127,12 @@ ensure_workspace_on_monitor() {
     
     # Move dummy window to target workspace
     echo "[DEBUG] Moving dummy to workspace $workspace"
-    hyprctl dispatch movetoworkspacesilent "$workspace,address:$dummy_address"
+    hyprctl dispatch "hl.dsp.window.move({ workspace = $workspace, follow = false, window = \"address:$dummy_address\" })"
     sleep 0.2
     
     # Move the workspace to the correct monitor
     echo "[DEBUG] Moving workspace $workspace to monitor $monitor_name"
-    hyprctl dispatch moveworkspacetomonitor "$workspace $monitor_name"
+    hyprctl dispatch "hl.dsp.workspace.move({ workspace = $workspace, monitor = \"$monitor_name\" })"
     sleep 0.2
     
     # Verify the workspace is on the correct monitor
@@ -204,25 +204,25 @@ layout_window() {
     # Use address-based commands to avoid race conditions
     
     echo "[DEBUG] Step 1: Move to workspace $workspace"
-    hyprctl dispatch movetoworkspacesilent "$workspace,address:$address"
+    hyprctl dispatch "hl.dsp.window.move({ workspace = $workspace, follow = false, window = \"address:$address\" })"
     local result=$?
     echo "[DEBUG] Move result: $result"
     sleep 0.1
     
     echo "[DEBUG] Step 2: Set floating"
-    hyprctl dispatch setfloating "address:$address"
+    hyprctl dispatch "hl.dsp.window.float({ action = \"enable\", window = \"address:$address\" })"
     result=$?
     echo "[DEBUG] Setfloating result: $result"
     sleep 0.1
     
     echo "[DEBUG] Step 3: Resize to ${w}x${h}"
-    hyprctl dispatch resizewindowpixel "exact $w $h,address:$address"
+    hyprctl dispatch "hl.dsp.window.resize({ x = $w, y = $h, relative = false, window = \"address:$address\" })"
     result=$?
     echo "[DEBUG] Resize result: $result"
     sleep 0.1
     
     echo "[DEBUG] Step 4: Move to absolute position ${abs_x},${abs_y}"
-    hyprctl dispatch movewindowpixel "exact $abs_x $abs_y,address:$address"
+    hyprctl dispatch "hl.dsp.window.move({ x = $abs_x, y = $abs_y, relative = false, window = \"address:$address\" })"
     result=$?
     echo "[DEBUG] Move result: $result"
     
