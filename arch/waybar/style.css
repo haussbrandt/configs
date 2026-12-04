@@ -15,6 +15,21 @@ window#waybar {
 	background-color: transparent;
 }
 
+#tray menu,
+menu.power-menu {
+  background-color: #242424;
+}
+
+#tray menu menuitem label,
+menu.power-menu menuitem label {
+  font-size: 14px;
+}
+
+#custom-power {
+  font-size: 16px;
+  padding: 0 0 0 10px;
+}
+
 .modules-left {
   margin-left: 16px;
 }

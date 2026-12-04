@@ -11,8 +11,22 @@
     "network",
     "pulseaudio",
     "cpu",
-    "battery"
+    "battery",
+    "custom/power"
   ],
+  "custom/power": {
+    "format": "⏻\u00a0",
+    "tooltip-format": "Power menu",
+    "menu": "on-click",
+    "menu-file": "$HOME/.config/waybar/power-menu.xml",
+    "menu-actions": {
+      "lock": "loginctl lock-session",
+      "suspend": "systemctl suspend",
+      "logout": "hyprctl dispatch 'hl.dsp.exit()'",
+      "restart": "systemctl reboot",
+      "shutdown": "systemctl poweroff"
+    }
+  },
   "hyprland/workspaces": {
     "on-click": "activate",
     "format": "{icon}",
