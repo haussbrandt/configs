@@ -7,15 +7,19 @@
 
 hl.monitor({
   output = "DP-1",
-  mode = "3440x1440@99.98",
-  position = "auto",
+  -- The MSI's EDID timing keeps 4K at 240 Hz when automatic selection falls back to 120 Hz.
+  mode = "modeline 2306.980 3840 3936 3968 4080 2160 2166 2176 2356 +hsync -vsync",
+  position = "0x640",
   scale = "auto",
+  bitdepth = 10,
+  cm = "srgb",
+  vrr = 2,
 })
 
 hl.monitor({
-  output = "HDMI-A-1",
-  mode = "1920x1080@74.97",
-  position = "auto",
+  output = "DP-2",
+  mode = "3440x1440@99.98",
+  position = "3840x0",
   scale = "auto",
   transform = 1,
 })
@@ -23,7 +27,7 @@ hl.monitor({
 for workspace = 1, 10 do
   hl.workspace_rule({
     workspace = tostring(workspace),
-    monitor = workspace % 2 == 1 and "DP-1" or "HDMI-A-1",
+    monitor = workspace % 2 == 1 and "DP-1" or "DP-2",
   })
 end
 
@@ -47,6 +51,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("hypridle")
   hl.exec_cmd("hyprpaper")
   hl.exec_cmd("mako")
+  hl.exec_cmd("python3 ~/.config/hypr/youtube-hdr.py watch")
   hl.exec_cmd("fcitx5")
   hl.exec_cmd("swayosd-server")
   hl.exec_cmd("elephant")
@@ -223,6 +228,7 @@ hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("obsidian"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("anki"))
 
 hl.bind(mainMod .. " + ALT + P", hl.dsp.exec_cmd("fcitx5-remote -s keyboard-pl"))
+hl.bind(mainMod .. " + ALT + H", hl.dsp.exec_cmd("python3 ~/.config/hypr/youtube-hdr.py play"))
 hl.bind(mainMod .. " + ALT + S", hl.dsp.exec_cmd("fcitx5-remote -s keyboard-es_based"))
 hl.bind(mainMod .. " + ALT + K", hl.dsp.exec_cmd("fcitx5-remote -s hangul"))
 hl.bind(mainMod .. " + ALT + C", hl.dsp.exec_cmd("fcitx5-remote -s pinyin"))
